@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Joyeux Anniversaire, Rokhaya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel+Decorative:wght@400&family=Jost:wght@200;300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0f;
+      --gold: #c9a96e;
+      --gold-light: #e8cfa0;
+      --ivory: #f5f0e8;
+      --muted: #6b6478;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ivory);
+      font-family: 'Cormorant Garamond', serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 2rem 0;
+    }
+
+    /* Stars */
+    .stars { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+    .star {
+      position: absolute; border-radius: 50%; background: white;
+      animation: twinkle var(--d, 3s) ease-in-out infinite alternate; opacity: 0;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: var(--max-op, 0.6); transform: scale(1.2); }
+    }
+
+    /* Orbs */
+    .orb { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.12; animation: drift var(--od,18s) ease-in-out infinite alternate; z-index: 0; }
+    .orb1 { width:500px; height:500px; background:var(--gold); top:-100px; left:-100px; --od:20s; }
+    .orb2 { width:400px; height:400px; background:#7c5cbf; bottom:-80px; right:-80px; --od:25s; }
+    .orb3 { width:300px; height:300px; background:var(--gold-light); top:50%; left:50%; transform:translate(-50%,-50%); --od:15s; }
+    @keyframes drift {
+      0% { transform: translate(0,0) scale(1); }
+      100% { transform: translate(30px,20px) scale(1.1); }
+    }
+
+    /* Petals */
+    .petal { position:fixed; border-radius:50% 0 50% 0; background:var(--gold); opacity:0; animation:fall var(--pd,8s) ease-in var(--delay,0s) infinite; z-index:1; filter:blur(0.5px); }
+    @keyframes fall {
+      0%   { opacity:0; transform:translateY(-20px) rotate(0deg); }
+      10%  { opacity:0.3; }
+      90%  { opacity:0.15; }
+      100% { opacity:0; transform:translateY(100vh) rotate(360deg); }
+    }
+
+    /* Card */
+    .card {
+      position: relative; z-index: 10;
+      width: min(600px, 92vw);
+      padding: 3rem 2.5rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,169,110,0.2);
+      backdrop-filter: blur(20px);
+      text-align: center;
+    }
+    .card::before, .card::after {
+      content:''; position:absolute; width:60px; height:60px;
+      border-color:var(--gold); border-style:solid; opacity:0.4;
+    }
+    .card::before { top:16px; left:16px; border-width:1px 0 0 1px; }
+    .card::after  { bottom:16px; right:16px; border-width:0 1px 1px 0; }
+    .corner-tr, .corner-bl { position:absolute; width:60px; height:60px; border-color:var(--gold); border-style:solid; opacity:0.4; }
+    .corner-tr { top:16px; right:16px; border-width:1px 1px 0 0; }
+    .corner-bl { bottom:16px; left:16px; border-width:0 0 1px 1px; }
+
+    /* Slides */
+    .slide { display: none; animation: slideIn 0.7s cubic-bezier(0.22,1,0.36,1) forwards; }
+    .slide.active { display: block; }
+    @keyframes slideIn {
+      from { opacity:0; transform: translateY(24px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    @keyframes slideOut {
+      from { opacity:1; transform: translateY(0); }
+      to   { opacity:0; transform: translateY(-24px); }
+    }
+    .slide.leaving { display:block; animation: slideOut 0.4s ease forwards; }
+
+    /* Progress dots */
+    .progress {
+      display: flex; justify-content: center; gap: 8px;
+      margin-bottom: 2rem;
+    }
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--muted); transition: all 0.4s ease;
+    }
+    .dot.active { background: var(--gold); transform: scale(1.3); }
+    .dot.done { background: rgba(201,169,110,0.4); }
+
+    /* Typography */
+    .label {
+      font-family: 'Jost', sans-serif; font-weight:200;
+      font-size: 0.6rem; letter-spacing: 0.4em;
+      color: var(--muted); text-transform: uppercase; margin-bottom: 1.8rem;
+    }
+    .line {
+      width: 40px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 2rem;
+    }
+    .question {
+      font-size: clamp(1.2rem, 4vw, 1.6rem);
+      font-weight: 300; line-height: 1.7;
+      color: var(--ivory); margin-bottom: 2.2rem;
+    }
+    .question em { font-style: italic; color: var(--gold-light); }
+
+    .big-name {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      color: var(--gold-light); letter-spacing: 0.06em;
+      margin-bottom: 1.8rem; line-height: 1.3;
+    }
+
+    .age-wrapper { position:relative; margin-bottom: 2rem; }
+    .age-bg {
+      font-family:'Cinzel Decorative',cursive;
+      font-size: clamp(5rem,20vw,9rem);
+      color:transparent; -webkit-text-stroke:1px rgba(201,169,110,0.15);
+      line-height:1; user-select:none;
+    }
+    .age-main {
+      position:absolute; inset:0; display:flex;
+      align-items:center; justify-content:center; flex-direction:column; gap:0.3rem;
+    }
+    .age-number {
+      font-family:'Cinzel Decorative',cursive;
+      font-size:clamp(3.5rem,14vw,6.5rem);
+      background:linear-gradient(135deg,var(--gold) 0%,var(--gold-light) 50%,var(--gold) 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      filter:drop-shadow(0 0 20px rgba(201,169,110,0.4)); letter-spacing:0.08em; line-height:1;
+    }
+    .age-label {
+      font-family:'Jost',sans-serif; font-weight:200;
+      font-size:0.6rem; letter-spacing:0.5em; color:var(--muted); text-transform:uppercase;
+    }
+
+    .message-text {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight:300; line-height:2;
+      color:rgba(245,240,232,0.85); margin-bottom: 2rem;
+    }
+    .message-text em { font-style:italic; color:var(--gold-light); }
+
+    .sig-line { width:60px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:0 auto 1.2rem; }
+    .signature { font-family:'Jost',sans-serif; font-weight:200; font-size:0.65rem; letter-spacing:0.3em; color:var(--muted); text-transform:uppercase; }
+
+    /* Buttons */
+    .btn-row { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top: 0.5rem; }
+
+    .btn {
+      font-family:'Jost',sans-serif; font-weight:200;
+      font-size:0.7rem; letter-spacing:0.3em; text-transform:uppercase;
+      padding:0.8rem 2rem; border:1px solid rgba(201,169,110,0.35);
+      background:transparent; color:var(--gold-light);
+      cursor:pointer; transition:all 0.3s ease; position:relative; overflow:hidden;
+    }
+    .btn::before {
+      content:''; position:absolute; inset:0;
+      background:rgba(201,169,110,0.08); opacity:0; transition:opacity 0.3s;
+    }
+    .btn:hover::before { opacity:1; }
+    .btn:hover { border-color:rgba(201,169,110,0.7); box-shadow:0 0 20px rgba(201,169,110,0.1); }
+    .btn:active { transform:scale(0.97); }
+
+    .btn-yes { border-color:rgba(201,169,110,0.5); }
+    .btn-no  { border-color:rgba(107,100,120,0.5); color:var(--muted); }
+    .btn-no:hover { border-color:rgba(107,100,120,0.9); box-shadow:none; }
+
+    @keyframes shake {
+      0%,100% { transform:translateX(0); }
+      15%  { transform:translateX(-8px); }
+      30%  { transform:translateX(7px); }
+      45%  { transform:translateX(-6px); }
+      60%  { transform:translateX(5px); }
+      75%  { transform:translateX(-3px); }
+      90%  { transform:translateX(2px); }
+    }
+    .btn.shaking { animation: shake 0.5s ease; }
+
+    .btn-main {
+      border-color:rgba(201,169,110,0.6);
+      padding:0.9rem 2.5rem;
+      font-size:0.72rem;
+    }
+
+    /* Reaction text */
+    .reaction {
+      font-style:italic; font-size:0.95rem;
+      color:var(--muted); margin-bottom:1.5rem; min-height:1.4rem;
+      transition: all 0.4s ease;
+    }
+
+    /* Fireworks canvas */
+    #fireworks { position:fixed; inset:0; z-index:5; pointer-events:none; }
+
+    /* Confetti pieces */
+    .confetti-piece {
+      position:fixed; top:-10px; border-radius:2px;
+      animation: confettiFall var(--cd,4s) ease-in var(--cdelay,0s) forwards;
+      z-index:6; pointer-events:none;
+    }
+    @keyframes confettiFall {
+      0%   { transform:translateY(0) rotate(0deg); opacity:1; }
+      100% { transform:translateY(105vh) rotate(720deg); opacity:0; }
+    }
+
+    @media (max-width:480px) {
+      .card { padding:2rem 1.4rem; }
+      .btn { padding:0.7rem 1.4rem; font-size:0.65rem; }
+      .question { font-size:1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div id="petals"></div>
+<canvas id="fireworks"></canvas>
+
+<div class="card" id="card">
+  <div class="corner-tr"></div>
+  <div class="corner-bl"></div>
+
+  <!-- Slide 0 : Intro -->
+  <div class="slide active" id="slide-0">
+    <div class="progress" id="progress"></div>
+    <p class="label">22 · mai · 2026</p>
+    <div class="line"></div>
+    <h1 class="big-name">Rokhaya</h1>
+    <p class="question">Avant de commencer…<br/>est-ce que tu es <em>prête</em> ?</p>
+    <div class="reaction" id="r0"></div>
+    <div class="btn-row">
+      <button class="btn btn-yes" onclick="answer(0,'oui')">Oui ✦</button>
+      <button class="btn btn-no"  onclick="answer(0,'non')">Non</button>
+    </div>
+  </div>
+
+  <!-- Slide 1 : Question 1 -->
+  <div class="slide" id="slide-1">
+    <div class="progress" id="progress1"></div>
+    <p class="label">question 01</p>
+    <div class="line"></div>
+    <p class="question">Est-ce que tu savais que<br/>tu mérites <em>tout le bonheur</em><br/>du monde ?</p>
+    <div class="reaction" id="r1"></div>
+    <div class="btn-row">
+      <button class="btn btn-yes" onclick="answer(1,'oui')">Oui ✦</button>
+      <button class="btn btn-no"  onclick="answer(1,'non')">Non</button>
+    </div>
+  </div>
+
+  <!-- Slide 2 : Question 2 -->
+  <div class="slide" id="slide-2">
+    <div class="progress" id="progress2"></div>
+    <p class="label">question 02</p>
+    <div class="line"></div>
+    <p class="question">Est-ce que cette journée<br/>est <em>aussi belle</em><br/>que tu le mérites ?</p>
+    <div class="reaction" id="r2"></div>
+    <div class="btn-row">
+      <button class="btn btn-yes" onclick="answer(2,'oui')">Oui ✦</button>
+      <button class="btn btn-no"  onclick="answer(2,'non')">Non</button>
+    </div>
+  </div>
+
+  <!-- Slide 3 : Le 18 -->
+  <div class="slide" id="slide-3">
+    <div class="progress" id="progress3"></div>
+    <p class="label">aujourd'hui</p>
+    <div class="line"></div>
+    <h1 class="big-name">Rokhaya</h1>
+    <div class="age-wrapper">
+      <div class="age-bg">18</div>
+      <div class="age-main">
+        <span class="age-number">18</span>
+        <span class="age-label">ans</span>
+      </div>
+    </div>
+    <p class="question" style="font-size:1rem; color:var(--muted);">Est-ce que tu réalises<br/>ce que ça représente ?</p>
+    <div class="reaction" id="r3"></div>
+    <div class="btn-row">
+      <button class="btn btn-yes" onclick="answer(3,'oui')">Oui ✦</button>
+      <button class="btn btn-no"  onclick="answer(3,'non')">Non</button>
+    </div>
+  </div>
+
+  <!-- Slide 4 : Message final -->
+  <div class="slide" id="slide-4">
+    <div class="progress" id="progress4"></div>
+    <p class="label">pour toi</p>
+    <div class="line"></div>
+    <p class="message-text">
+      Je sais que ce n'est pas grand chose... <br/>
+      <em>Mais...</em><br/><br/>
+      Je te souhaite une longue vie,<br/>
+      beaucoup de paix, de bonheur<br/>
+      et de réussite In shaa' الله.<br/><br/>
+      Prends soin de toi 🤍
+    </p>
+    <div class="sig-line"></div>
+    <p class="signature">À Maman Ramatoulaye</p>
+  </div>
+
+</div>
+
+<script>
+  // Stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random()*2+0.5;
+    s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--max-op:${0.2+Math.random()*0.6};animation-delay:${Math.random()*4}s;`;
+    starsEl.appendChild(s);
+  }
+
+  // Petals
+  const petalsEl = document.getElementById('petals');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const size = 4+Math.random()*6;
+    p.style.cssText = `left:${Math.random()*100}%;width:${size}px;height:${size}px;--pd:${6+Math.random()*10}s;--delay:${Math.random()*10}s;`;
+    petalsEl.appendChild(p);
+  }
+
+  // Progress dots (5 steps: 0-4)
+  const totalSlides = 5;
+  ['progress','progress1','progress2','progress3','progress4'].forEach((id, slideIdx) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    for (let i = 0; i < totalSlides; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i < slideIdx ? ' done' : i === slideIdx ? ' active' : '');
+      el.appendChild(d);
+    }
+  });
+
+  let current = 0;
+
+  const reactionsOui = {
+    0: 'Parfait. Allons-y… ✦',
+    1: 'Bien. N\'oublie jamais ça.',
+    2: 'Tant mieux. Tu le mérites.',
+    3: 'Tu grandis bien, Rokhaya ( Ramatoulaye ).',
+  };
+
+  const reactionsNon = {
+    0: 'Non ? Clique sur Oui parce que… tu es prête 🙂',
+    1: 'Non ? Clique sur Oui parce que… tu le mérites vraiment.',
+    2: 'Non ? Clique sur Oui parce que… elle l\'est, que tu le réalises ou non.',
+    3: 'Non ? Clique sur Oui parce que… 18 ans ça se célèbre !',
+  };
+
+  function answer(slide, choice) {
+    const r = document.getElementById('r' + slide);
+
+    if (choice === 'non') {
+      // Shake the "non" button
+      const noBtn = document.querySelector('#slide-' + slide + ' .btn-no');
+      noBtn.classList.remove('shaking');
+      void noBtn.offsetWidth; // reflow to restart animation
+      noBtn.classList.add('shaking');
+      setTimeout(() => noBtn.classList.remove('shaking'), 500);
+
+      // Show message asking to click oui
+      r.textContent = reactionsNon[slide];
+      r.style.color = 'rgba(201,169,110,0.6)';
+      return; // do NOT advance
+    }
+
+    // Oui chosen
+    r.textContent = reactionsOui[slide];
+    r.style.color = 'var(--gold-light)';
+
+    // Disable both buttons
+    const btns = document.querySelectorAll('#slide-' + slide + ' .btn');
+    btns.forEach(b => { b.disabled = true; b.style.opacity = '0.4'; });
+
+    setTimeout(() => goTo(slide + 1), 1400);
+  }
+
+  function goTo(next) {
+    const curr = document.getElementById('slide-' + current);
+    curr.classList.add('leaving');
+    setTimeout(() => {
+      curr.classList.remove('active','leaving');
+      current = next;
+      const nextEl = document.getElementById('slide-' + next);
+      nextEl.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (next === 4) {
+        setTimeout(launchCelebration, 400);
+      }
+    }, 400);
+  }
+
+  // Confetti
+  function launchCelebration() {
+    const colors = ['#c9a96e','#e8cfa0','#f5f0e8','#7c5cbf','#ffffff','#f0c060'];
+    for (let i = 0; i < 80; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      const size = 6 + Math.random()*8;
+      c.style.cssText = `
+        left:${Math.random()*100}%;
+        width:${size}px; height:${size * (Math.random()*1.5+0.5)}px;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        --cd:${2+Math.random()*3}s;
+        --cdelay:${Math.random()*1.5}s;
+        opacity:${0.7+Math.random()*0.3};
+        border-radius:${Math.random()>0.5?'50%':'2px'};
+      `;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 6000);
+    }
+  }
+</script>
+</body>
+</html>
